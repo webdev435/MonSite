@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block accueil %}
+<!-- En-tête -->
+<header class="py-5 bg-light border-bottom mb-4">
+    <div class="container text-center">
+        <h1 class="fw-bolder">{{ cours.titre }}</h1>
+        <p class="lead mb-0">{{ cours.description }}</p>
+    </div>
+</header>
+
+<!-- Médias -->
+<div class="container mb-5">
+    <div class="row">
+        {% if cours.medias.all %}
+            {% for media in cours.medias.all %}
+                <div class="col-md-6 mb-4">
+                    {% if media.type_media == 'image' %}
+                        <div class="card">
+                            <img src="{{ media.media.url }}" class="card-img-top" alt="{{ media.titre }}">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ media.titre }}</h5>
+                                <p class="card-text">Image</p>
+                            </div>
+                        </div>
+                    {% elif media.type_media == 'video' %}
+                        <div class="card row">
+                            <video controls class="w-100 col">
+                                <source src="{{ media.media.url }}" type="video/mp4">
+                                Votre navigateur ne supporte pas la vidéo.
+                            </video>
+                            <div class="card-body">
+                                <h5 class="card-title">{{ media.titre }}</h5>
+                                <p class="card-text">Vidéo</p>
+                            </div>
+                        </div>
+                    {% elif media.type_media == 'pdf' %}
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ media.titre }}</h5>
+                                <a class="btn btn-outline-primary" href="{{ media.media.url }}" target="_blank">Voir le PDF</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <p>Aucun média disponible pour ce cours.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

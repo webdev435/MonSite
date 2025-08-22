@@ -1,0 +1,14 @@
+# Environnements
+.venv/
+venv/
+
+
+# Django
+*.sqlite3
+/staticfiles/
+/media/
+
+
+# Secrets
+.env
+.env.*
